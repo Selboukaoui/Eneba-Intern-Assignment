@@ -1,0 +1,604 @@
+.market-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(111 54 175 / 20%), transparent 34%),
+    radial-gradient(ellipse at 5% 90%, rgb(57 29 120 / 34%), transparent 42%),
+    #1f0a4d;
+}
+
+.market-hero::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 12%), transparent);
+  content: "";
+}
+
+.hero-kicker,
+.hero-feature__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(250 211 24 / 25%);
+  border-radius: 999px;
+  background: rgb(250 211 24 / 8%);
+  padding: 0.5rem 0.8rem;
+  color: #fad318;
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.75rem;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 850;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.button-primary {
+  background: #fad318;
+  color: #1f0a4d;
+  box-shadow: 0 8px 22px rgb(65 41 0 / 16%);
+}
+
+.button-primary:hover {
+  background: #ffe35b;
+}
+
+.button-secondary {
+  border: 1px solid rgb(255 255 255 / 18%);
+  color: rgb(255 255 255 / 88%);
+}
+
+.button-secondary:hover {
+  border-color: rgb(255 255 255 / 38%);
+  background: rgb(255 255 255 / 5%);
+}
+
+.hero-feature {
+  position: relative;
+  width: min(100%, 33rem);
+  margin-inline: auto;
+  padding: 0 0.7rem 0.8rem 0.6rem;
+}
+
+.hero-feature__art {
+  position: relative;
+  aspect-ratio: 1.08;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 1.8rem;
+  background: #2b0f6b;
+  box-shadow: 0 28px 70px rgb(7 2 24 / 40%);
+}
+
+.hero-feature__art > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-feature__cover {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-feature__cover .game-art__planet {
+  width: 68%;
+  top: -12%;
+  right: -7%;
+}
+
+.hero-feature__cover .game-art__mark {
+  width: 33%;
+  right: 12%;
+  top: 31%;
+}
+
+.hero-feature__cover .game-art__copy {
+  padding: 1.5rem;
+}
+
+.hero-feature__cover .game-art__copy strong {
+  max-width: 70%;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+}
+
+.hero-feature__cover .game-art__copy p {
+  font-size: 0.75rem;
+}
+
+.hero-feature__tag {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  border-color: rgb(255 255 255 / 18%);
+  background: rgb(21 6 54 / 72%);
+  color: #fff;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+}
+
+.hero-price-card {
+  position: absolute;
+  right: -0.3rem;
+  bottom: 1rem;
+  display: flex;
+  min-width: 10.5rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 1rem;
+  background: #2b0f6b;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 16px 38px rgb(7 2 24 / 35%);
+}
+
+.hero-price-card p,
+.hero-price-card span {
+  color: rgb(255 255 255 / 58%);
+  font-size: 0.7rem;
+}
+
+.hero-price-card strong {
+  color: #fad318;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.hero-feature__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding-inline: 0.25rem;
+}
+
+.hero-feature__caption span {
+  color: rgb(255 255 255 / 48%);
+  font-size: 0.65rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.hero-feature__caption strong {
+  color: rgb(255 255 255 / 92%);
+  font-size: 1rem;
+}
+
+.deal-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 1.1rem;
+  background: #2b0f6b;
+  padding: 1.1rem 1.25rem;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.deal-banner:hover {
+  transform: translateY(-2px);
+  border-color: rgb(250 211 24 / 35%);
+  background: #311179;
+}
+
+.deal-banner__icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: rgb(250 211 24 / 12%);
+  color: #fad318;
+}
+
+.deal-banner .eyebrow {
+  margin-bottom: 0.15rem;
+}
+
+.deal-banner strong,
+.deal-banner__copy {
+  display: block;
+}
+
+.deal-banner strong {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.deal-banner__copy {
+  margin-top: 0.15rem;
+  color: rgb(255 255 255 / 55%);
+  font-size: 0.8rem;
+}
+
+.deal-banner__cta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.45rem;
+  color: #fad318;
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.eyebrow {
+  color: rgb(211 190 255 / 65%);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin-top: 0.35rem;
+  color: #fff;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.product-shelf {
+  margin-bottom: 3.25rem;
+}
+
+.product-carousel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.25rem 0.1rem 1.2rem;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.product-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.product-carousel__item {
+  width: min(78vw, 15rem);
+  flex: 0 0 min(78vw, 15rem);
+  scroll-snap-align: start;
+}
+
+.carousel-control {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 4%);
+  color: rgb(255 255 255 / 82%);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.carousel-control:hover {
+  border-color: rgb(250 211 24 / 50%);
+  background: rgb(250 211 24 / 10%);
+  color: #fad318;
+}
+
+.product-card {
+  height: 100%;
+  border-color: rgb(255 255 255 / 9%);
+  background: #2b0f6b;
+  box-shadow: 0 7px 20px rgb(7 2 24 / 12%);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 220ms ease;
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-4px);
+  border-color: rgb(187 145 255 / 36%);
+  box-shadow: 0 12px 26px rgb(7 2 24 / 24%), 0 0 22px rgb(101 53 177 / 18%);
+}
+
+.game-cover {
+  display: block;
+  aspect-ratio: 0.88;
+  min-height: 170px;
+  background: #261054;
+}
+
+.game-art {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  overflow: hidden;
+  background: var(--art-base, #30105e);
+  color: #fff;
+}
+
+.game-art--action { --art-base: #35104f; --art-accent: #d648a7; }
+.game-art--adventure { --art-base: #103f57; --art-accent: #45bdd0; }
+.game-art--fighting { --art-base: #531d39; --art-accent: #ed6a46; }
+.game-art--open-world { --art-base: #164a48; --art-accent: #56c68b; }
+.game-art--platformer { --art-base: #603b1d; --art-accent: #f0ac48; }
+.game-art--puzzle { --art-base: #4a205f; --art-accent: #d66bb8; }
+.game-art--racing { --art-base: #28512d; --art-accent: #a7d34f; }
+.game-art--rpg { --art-base: #40255f; --art-accent: #dbb964; }
+.game-art--shooter { --art-base: #352247; --art-accent: #e85c71; }
+.game-art--simulation { --art-base: #214766; --art-accent: #67b9d1; }
+.game-art--sports { --art-base: #24533d; --art-accent: #70cb77; }
+.game-art--stealth { --art-base: #29394e; --art-accent: #8ca3b8; }
+.game-art--strategy { --art-base: #56421e; --art-accent: #e5ba48; }
+.game-art--survival { --art-base: #573221; --art-accent: #dc7950; }
+
+.game-art--default {
+  --art-base: #30105e;
+  --art-accent: #9670db;
+}
+
+.game-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 48%, rgb(15 5 38 / 74%) 100%);
+  content: "";
+}
+
+.game-art__planet {
+  position: absolute;
+  z-index: -2;
+  top: -20%;
+  right: -12%;
+  width: 76%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 50%;
+  background: var(--art-accent);
+  opacity: 0.2;
+}
+
+.game-art__orbit {
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  left: -20%;
+  width: 138%;
+  height: 62%;
+  transform: rotate(-24deg);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 50%;
+}
+
+.game-art__mark {
+  position: absolute;
+  top: 34%;
+  right: 10%;
+  width: 35%;
+  height: auto;
+  transform: rotate(-9deg);
+  color: #fff;
+  opacity: 0.58;
+  filter: drop-shadow(0 10px 24px rgb(9 2 26 / 30%));
+}
+
+.game-art__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.group:hover .game-art__image,
+.group:focus-visible .game-art__image {
+  transform: scale(1.055);
+}
+
+.game-art__copy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+}
+
+.game-art__copy p {
+  color: rgb(255 255 255 / 68%);
+  font-size: 0.62rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.game-art__copy strong {
+  max-width: 78%;
+  color: #fff;
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+  font-weight: 900;
+  line-height: 1.12;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+
+.game-cover__badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  background: rgb(21 6 54 / 58%);
+  padding: 0.35rem 0.55rem;
+  color: rgb(255 255 255 / 88%);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+}
+
+.game-cover__arrow {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 50%;
+  background: rgb(21 6 54 / 56%);
+  color: #fff;
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.product-card:hover .game-cover__arrow,
+.product-card:focus-within .game-cover__arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.skeleton-card {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 1rem;
+  background: #2b0f6b;
+}
+
+.skeleton-card .game-cover {
+  border-radius: 0;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(100deg, #32146f 20%, #482382 38%, #32146f 56%);
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.35s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to { background-position-x: -220%; }
+}
+
+.site-header {
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.site-header--scrolled {
+  background-color: rgb(21 6 54 / 97%);
+  border-color: rgb(255 255 255 / 14%);
+}
+
+.site-header__inner {
+  transition: padding 220ms ease;
+}
+
+.site-header--scrolled .site-header__inner {
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.search-form:focus-within {
+  box-shadow: 0 0 0 3px rgb(250 211 24 / 10%);
+}
+
+.search-suggestions {
+  transform-origin: top center;
+}
+
+.product-detail-art {
+  min-height: 330px;
+  aspect-ratio: 0.9;
+  box-shadow: 0 22px 54px rgb(7 2 24 / 24%);
+}
+
+.product-detail-art .game-art__mark {
+  width: 42%;
+  right: 9%;
+}
+
+.product-detail-art .game-art__copy {
+  padding: 1.5rem;
+}
+
+.product-detail-art .game-art__copy strong {
+  font-size: clamp(1.6rem, 4vw, 2.7rem);
+}
+
+.product-detail-skeleton {
+  min-height: 330px;
+  aspect-ratio: 0.9;
+  border-radius: 1.5rem;
+}
+
+.auth-background {
+  background:
+    radial-gradient(ellipse at 18% 20%, rgb(123 65 212 / 24%), transparent 34%),
+    radial-gradient(ellipse at 86% 72%, rgb(250 211 24 / 9%), transparent 32%);
+}
+
+@media (min-width: 640px) {
+  .product-carousel__item {
+    width: 15rem;
+    flex-basis: 15rem;
+  }
+
+  .product-detail-art,
+  .product-detail-skeleton {
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 540px) {
+  .deal-banner {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .deal-banner__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .deal-banner__copy {
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .deal-banner__cta {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .game-cover {
+    min-height: 150px;
+  }
+
+  .game-cover__badge {
+    font-size: 0.52rem;
+  }
+
+  .hero-price-card {
+    right: -0.1rem;
+    min-width: 9.2rem;
+  }
+}

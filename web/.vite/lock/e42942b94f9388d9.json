@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/home/samir/project/eneba_assigenement",
+  "configFile": null,
+  "mode": "development",
+  "pid": 25989,
+  "startTime": "linux:1796293359:1266660",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
