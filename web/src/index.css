@@ -1,15 +1,39 @@
 @import "tailwindcss";
 
+@import "tailwindcss";
+
 @theme {
-  --color-void: #1f0a4d;
-  --color-surface: #2b0f6b;
-  --color-header: #150636;
-  --color-sun: #fad318;
-  --color-ink: #1f0a4d;
+  /* Backgrounds and text */
+  --color-void: #1f0a4d;          /* page background */
+  --color-ink: #1f0a4d;           /* dark text on light or yellow buttons */
+  --color-header: #4618ad;        /* header bar */
+  --color-surface: #351183;       /* cards and panels (verify on a real card) */
+
+  /* Brand purples */
+  --color-brand: #4618ad;         /* main color */
+  --color-brand-light: #7a4edf;   /* hover, links, highlights */
+  --color-brand-strong: #5825cc;  /* purple variant */
+
+  /* Accents */
+  --color-sun: #fad318;           /* yellow accent */
+  --color-mint: #63e3c2;          /* mint badges and labels */
+  --color-lime: #84e916;          /* lime text (discounts, highlights) */
+  --color-green: #23c299;         /* green text */
+  --color-pink: #e76a8c;          /* pink text */
+  --color-danger: #d32252;        /* red/pink background (errors, sale badges) */
+
+  /* Neutrals */
+  --color-muted: #b3aac9;         /* secondary text */
+  --color-muted-dark: #9385b2;    /* darker secondary text */
+  --color-soft: #dcd8e6;          /* soft light text */
+  --color-light: #efefef;         /* light gray surface */
+
+  /* Font */
+  --font-sans: Metropolis, Arial, Helvetica, sans-serif;
 }
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Metropolis, Arial, Helvetica, sans-serif;
   color: #fff;
   background: #1f0a4d;
   font-synthesis: none;
@@ -17,7 +41,6 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
 * {
   box-sizing: border-box;
 }

@@ -169,9 +169,7 @@ export function SiteLayout() {
 
   return (
     <div className="min-h-screen bg-void text-white">
-      <div className="bg-sun px-4 py-2 text-center text-xs font-extrabold tracking-wide text-ink sm:text-sm">
-        MORE GAMES. BETTER PRICES. YOUR NEXT ADVENTURE STARTS HERE.
-      </div>
+
       <motion.header
         animate={{ boxShadow: isScrolled ? '0 12px 28px rgba(8, 2, 24, 0.3)' : '0 0 0 rgba(8, 2, 24, 0)' }}
         className={`site-header sticky top-0 z-30 border-b border-white/10 bg-header/95 backdrop-blur-xl${isScrolled ? ' site-header--scrolled' : ''}`}

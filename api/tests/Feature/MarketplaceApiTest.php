@@ -56,19 +56,21 @@ test('homepage blocks and product catalog are served from seeded database conten
 
     $this->getJson('/api/home')
         ->assertOk()
-        ->assertJsonCount(4, 'data')
-        ->assertJsonPath('data.0.key', 'featured-games');
+        ->assertJsonCount(6, 'data')
+        ->assertJsonPath('data.0.key', 'hero-banner')
+        ->assertJsonPath('data.0.type', 'banner')
+        ->assertJsonPath('data.0.settings.image_url', '/covers/gta.png');
 
     $this->getJson('/api/products?q=Astral&platform=PC')
         ->assertOk()
-        ->assertJsonPath('data.0.slug', 'astral-rift')
+        ->assertJsonPath('data.0.slug', 'gta-vi')
         ->assertJsonStructure([
             'data' => [
                 0 => ['minimum_price', 'offers_count'],
             ],
         ]);
 
-    $this->getJson('/api/products/astral-rift')
+    $this->getJson('/api/products/gta-vi')
         ->assertOk()
         ->assertJsonPath('data.offers_count', 3)
         ->assertJsonStructure([
@@ -108,7 +110,7 @@ test('users can add offers, fetch cart totals, and remove cart items', function 
     $this->getJson('/api/cart')
         ->assertOk()
         ->assertJsonPath('data.0.offer.seller.name', 'PixelPort')
-        ->assertJsonPath('data.0.product.slug', 'astral-rift');
+        ->assertJsonPath('data.0.product.slug', 'gta-vi');
 
     $this->deleteJson('/api/cart/items/'.$cart->json('data.0.id'))
         ->assertOk()

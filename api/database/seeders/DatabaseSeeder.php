@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $gameData = [
-            ['name' => 'Astral Rift', 'genre' => 'Action RPG', 'publisher' => 'Orbit Forge', 'release_date' => '2026-03-12', 'popularity_score' => 98, 'base_price_cents' => 5999],
+            ['name' => 'GTA VI', 'genre' => 'Action RPG', 'publisher' => 'Orbit Forge', 'release_date' => '2026-03-12', 'popularity_score' => 98, 'base_price_cents' => 5999],
             ['name' => 'Neon Vanguard', 'genre' => 'Shooter', 'publisher' => 'Brightline Studio', 'release_date' => '2025-11-04', 'popularity_score' => 94, 'base_price_cents' => 4999],
             ['name' => 'Emberfall Chronicles', 'genre' => 'RPG', 'publisher' => 'Cinder Vale', 'release_date' => '2026-06-18', 'popularity_score' => 91, 'base_price_cents' => 6999],
             ['name' => 'Circuit Breakers', 'genre' => 'Racing', 'publisher' => 'Overdrive Works', 'release_date' => '2025-08-22', 'popularity_score' => 86, 'base_price_cents' => 3999],
@@ -65,7 +65,16 @@ class DatabaseSeeder extends Seeder
 
         $products = [];
         $dealSlugs = [];
+        $covers = [
+            'gta-vi'          => '/covers/1.png',
+            'starforge-odyssey'    => '/covers/2.png',
+            'neon-vanguard'        => '/covers/3.png',
+            'emberfall-chronicles' => '/covers/4.png',
+            'moonfall-tactics'     => '/covers/5.png',
+            'mythic-tides'         => '/covers/6.png',
+            'none'         => '/covers/11.png',
 
+        ];
         foreach ($gameData as $gameIndex => $game) {
             $slug = Str::slug($game['name']);
             $product = Product::updateOrCreate(
@@ -77,6 +86,7 @@ class DatabaseSeeder extends Seeder
                     'publisher' => $game['publisher'],
                     'release_date' => $game['release_date'],
                     'popularity_score' => $game['popularity_score'],
+                    'cover_image_url' => $covers[$slug] ?? $covers['none'] ,
                 ]
             );
             $products[$slug] = $product;
@@ -128,6 +138,37 @@ class DatabaseSeeder extends Seeder
         }
 
         $blocks = [
+            'hero-banner' => [
+                'type' => 'banner',
+                'title' => 'Big worlds. Smaller prices.',
+                'subtitle' => 'Discover your next favorite game, compare offers from different sellers and get more gaming for your money.',
+                'settings' => [
+                    'eyebrow' => 'Your gaming marketplace',
+                    'image_url' => '/covers/gta.png',
+                    'image_alt' => 'Grand Theft Auto VI key art',
+                    'cta_label' => 'Explore the store',
+                    'cta_url' => '/store',
+                    'secondary_label' => 'Browse deals',
+                    'secondary_url' => '/store?sort=price_asc',
+                    'highlights' => [
+                        ['icon' => 'shield', 'label' => 'Trusted sellers'],
+                        ['icon' => 'trend', 'label' => 'Competitive prices'],
+                        ['icon' => 'percent', 'label' => 'Compare offers'],
+                    ],
+                ],
+                'sort_order' => 0,
+            ],
+            'deal-radar' => [
+                'type' => 'promo',
+                'title' => 'Get more games for your money.',
+                'subtitle' => 'Compare available offers and find better prices before making your purchase.',
+                'settings' => [
+                    'eyebrow' => 'The deal radar',
+                    'cta_label' => 'Explore deals',
+                    'cta_url' => '/store?sort=price_asc',
+                ],
+                'sort_order' => 1,
+            ],
             'featured-games' => [
                 'type' => 'featured',
                 'title' => 'Featured games',
@@ -165,6 +206,7 @@ class DatabaseSeeder extends Seeder
             );
 
             $slugs = match ($blockKey) {
+                'hero-banner', 'deal-radar' => [],
                 'featured-games', 'bestsellers' => $this->popularSlugs($products),
                 'deals' => $dealSlugs,
                 'new-releases' => $this->newReleaseSlugs($products),

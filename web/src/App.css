@@ -78,7 +78,7 @@
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 1.8rem;
-  background: #2b0f6b;
+  background: #351183;
   box-shadow: 0 28px 70px rgb(7 2 24 / 40%);
 }
 
@@ -139,7 +139,7 @@
   gap: 0.2rem;
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 1rem;
-  background: #2b0f6b;
+  background: #351183;
   padding: 0.85rem 1rem;
   box-shadow: 0 16px 38px rgb(7 2 24 / 35%);
 }
@@ -182,7 +182,7 @@
   gap: 1rem;
   border: 1px solid rgb(255 255 255 / 9%);
   border-radius: 1.1rem;
-  background: #2b0f6b;
+  background: #351183;
   padding: 1.1rem 1.25rem;
   transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
@@ -299,7 +299,7 @@
 .product-card {
   height: 100%;
   border-color: rgb(255 255 255 / 9%);
-  background: #2b0f6b;
+  background: #351183;
   box-shadow: 0 7px 20px rgb(7 2 24 / 12%);
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 220ms ease;
 }
@@ -326,7 +326,7 @@
   height: 100%;
   min-height: inherit;
   overflow: hidden;
-  background: var(--art-base, #30105e);
+  background: var(--art-base, #351183);
   color: #fff;
 }
 
@@ -346,7 +346,7 @@
 .game-art--survival { --art-base: #573221; --art-accent: #dc7950; }
 
 .game-art--default {
-  --art-base: #30105e;
+  --art-base: #351183;
   --art-accent: #9670db;
 }
 
@@ -480,7 +480,7 @@
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 1rem;
-  background: #2b0f6b;
+  background: #351183;
 }
 
 .skeleton-card .game-cover {
@@ -488,7 +488,7 @@
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(100deg, #32146f 20%, #482382 38%, #32146f 56%);
+  background: linear-gradient(100deg, #351183 20%, #482382 38%, #351183 56%);
   background-size: 220% 100%;
   animation: skeleton-shimmer 1.35s linear infinite;
 }
