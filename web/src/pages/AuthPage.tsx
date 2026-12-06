@@ -46,7 +46,7 @@ export function AuthPage({ mode }: AuthPageProps) {
         <aside className="hidden flex-col justify-between bg-gradient-to-br from-violet-600/70 via-purple-800 to-indigo-950 p-8 md:flex">
           <Link className="flex items-center gap-2 text-lg font-black text-white" to="/">
             <Gamepad2 aria-hidden="true" className="text-sun" size={23} />
-            PLAYDECK
+            <span aria-label="kaunoGames"><span>kauno</span><span className="text-sun">Games</span></span>
           </Link>
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-violet-100/70">Player account</p>
@@ -103,7 +103,7 @@ export function AuthPage({ mode }: AuthPageProps) {
           </form>
 
           <p className="mt-6 text-center text-sm text-white/55">
-            {isRegister ? 'Already have an account?' : 'New to PlayDeck?'}{' '}
+            {isRegister ? 'Already have an account?' : 'New to kaunoGames?'}{' '}
             <Link className="font-bold text-sun hover:text-yellow-200" to={isRegister ? '/login' : '/register'}>
               {isRegister ? 'Sign in' : 'Create an account'}
             </Link>

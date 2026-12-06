@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -32,6 +33,22 @@ class Offer extends Model
     public function keys(): HasMany
     {
         return $this->hasMany(DigitalKey::class);
+    }
+
+    public function availableKeys(): HasMany
+    {
+        $now = now();
+
+        return $this->keys()->where(function (Builder $query) use ($now): void {
+            $query
+                ->where('status', 'available')
+                ->orWhere(function (Builder $query) use ($now): void {
+                    $query
+                        ->where('status', 'reserved')
+                        ->whereNotNull('reserved_until')
+                        ->where('reserved_until', '<=', $now);
+                });
+        });
     }
 
     public function cartItems(): HasMany

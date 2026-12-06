@@ -40,10 +40,12 @@ export function HomePage() {
     ?? blocks.find((block) => block.products.length > 0)?.products[0]
 
   return (
-    <main className="overflow-hidden bg-[#1f0a4d]">
+    <main className="home-page overflow-hidden bg-[#1f0a4d]">
       {isLoading && (
         <>
-          <div className="aspect-video w-full animate-pulse bg-[#29105e]" />
+          <div className="px-4 pt-6 sm:px-6 lg:px-8">
+            <div className="home-hero-skeleton mx-auto w-full max-w-full animate-pulse rounded-2xl bg-[#29105e]" />
+          </div>
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <ProductGridSkeleton count={4} />
           </div>
@@ -82,31 +84,39 @@ export function HomePage() {
           return <PromoStrip block={block} key={block.id} />
         }
 
+        const productSectionIndex = blocks
+          .slice(0, index)
+          .filter((previousBlock) => previousBlock.type !== 'banner' && previousBlock.type !== 'promo')
+          .length
+        const backgroundColor = productSectionIndex % 2 === 0 ? 'first' : 'second'
+
         return (
           <motion.section
-            className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
+            className={`home-product-section home-product-section--${backgroundColor}`}
             initial={reduceMotion ? false : { opacity: 0, y: 22 }}
             key={block.id}
             transition={{ duration: 0.5, ease: 'easeOut', delay: Math.min(index * 0.05, 0.15) }}
             viewport={{ once: true, amount: 0.1 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           >
-            {block.products.length > 0 ? (
-              <ProductCarousel
-                eyebrow={block.type.replaceAll('_', ' ')}
-                products={block.products}
-                subtitle={block.subtitle}
-                title={block.title}
-              />
-            ) : (
-              <div className="border-t border-white/10 py-8">
-                <p className="eyebrow">{block.type.replaceAll('_', ' ')}</p>
-                <h2 className="section-title mt-3">{block.title}</h2>
-                <p className="mt-3 text-sm text-white/55">
-                  {block.subtitle ?? 'Games will appear here as the catalog grows.'}
-                </p>
-              </div>
-            )}
+            <div className="home-product-section__inner mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+              {block.products.length > 0 ? (
+                <ProductCarousel
+                  eyebrow={block.type.replaceAll('_', ' ')}
+                  products={block.products}
+                  subtitle={block.subtitle}
+                  title={block.title}
+                />
+              ) : (
+                <div className="py-2">
+                  <p className="eyebrow">{block.type.replaceAll('_', ' ')}</p>
+                  <h2 className="section-title mt-3">{block.title}</h2>
+                  <p className="mt-3 text-sm text-white/55">
+                    {block.subtitle ?? 'Games will appear here as the catalog grows.'}
+                  </p>
+                </div>
+              )}
+            </div>
           </motion.section>
         )
       })}

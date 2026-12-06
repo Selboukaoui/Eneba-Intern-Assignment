@@ -53,6 +53,14 @@ class CartController extends Controller
                 ]);
             }
 
+            $availableQuantity = $offer->availableKeys()->count();
+
+            if ($updatedQuantity > $availableQuantity) {
+                throw ValidationException::withMessages([
+                    'quantity' => "Your cart quantity cannot exceed the {$availableQuantity} keys currently available for this offer.",
+                ]);
+            }
+
             if ($cartItem) {
                 $cartItem->quantity = $updatedQuantity;
                 $cartItem->save();
@@ -97,7 +105,11 @@ class CartController extends Controller
     private function cartResponse(User $user): array
     {
         $cartItems = $user->cartItems()
-            ->with(['offer.product', 'offer.seller'])
+            ->with([
+                'offer' => fn ($offer) => $offer
+                    ->withCount(['availableKeys as available_keys'])
+                    ->with(['product', 'seller']),
+            ])
             ->orderBy('id')
             ->get();
         $currencyTotals = [];
@@ -106,7 +118,8 @@ class CartController extends Controller
         foreach ($cartItems as $cartItem) {
             $offer = $cartItem->offer;
             $unitPriceCents = Money::toCents((string) $offer->price);
-            $isAvailable = $offer->is_active;
+            $availableQuantity = (int) $offer->available_keys;
+            $isAvailable = $offer->is_active && $availableQuantity >= $cartItem->quantity;
             $lineTotal = $isAvailable
                 ? Money::formatCents($unitPriceCents * $cartItem->quantity)
                 : null;
@@ -115,11 +128,13 @@ class CartController extends Controller
                 'id' => $cartItem->id,
                 'offer_id' => $offer->id,
                 'quantity' => $cartItem->quantity,
+                'available_quantity' => $availableQuantity,
                 'unit_price' => (string) $offer->price,
                 'line_total' => $lineTotal,
                 'is_available' => $isAvailable,
                 'currency' => $offer->currency,
                 'offer' => [
+                    'is_active' => $offer->is_active,
                     'platform' => $offer->platform,
                     'region' => $offer->region,
                     'seller' => [

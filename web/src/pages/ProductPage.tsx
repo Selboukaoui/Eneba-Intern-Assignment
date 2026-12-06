@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { GameArtwork } from '../components/GameArtwork'
+import { notifyCartUpdated } from '../lib/cartEvents'
 import { formatPrice } from '../lib/formatPrice'
 import { api, getErrorMessage } from '../lib/api'
 import type { Product } from '../types'
@@ -11,6 +12,7 @@ import type { Product } from '../types'
 export function ProductPage() {
   const { slug } = useParams()
   const { user, isLoading: isAuthLoading } = useAuth()
+  const [offerQuantities, setOfferQuantities] = useState<Record<number, number>>({})
   const [addingOfferId, setAddingOfferId] = useState<number | null>(null)
   const [cartFeedback, setCartFeedback] = useState('')
   const [cartError, setCartError] = useState('')
@@ -38,14 +40,15 @@ export function ProductPage() {
 
   const currentState = loadState?.slug === slug ? loadState : null
 
-  async function addToCart(offerId: number) {
+  async function addToCart(offerId: number, quantity: number) {
     setAddingOfferId(offerId)
     setCartFeedback('')
     setCartError('')
 
     try {
-      await api.post('/cart/items', { offer_id: offerId })
-      setCartFeedback('Offer added to your cart.')
+      await api.post('/cart/items', { offer_id: offerId, quantity })
+      notifyCartUpdated()
+      setCartFeedback(`${quantity} ${quantity === 1 ? 'key' : 'keys'} added to your cart.`)
     } catch (error: unknown) {
       setCartError(getErrorMessage(error))
     } finally {
@@ -187,20 +190,46 @@ export function ProductPage() {
                   <div className="text-left sm:text-right">
                     <p className="text-xl font-black text-sun">{formatPrice(offer.price, offer.currency)}</p>
                     <p className="text-xs text-white/45">Instant digital offer</p>
+                    {offer.available_keys === 0
+                      ? <p className="mt-2 text-xs font-extrabold uppercase tracking-wide text-rose-200">Sold out</p>
+                      : <p className="mt-2 text-xs font-semibold text-emerald-200">
+                          {offer.available_keys} {offer.available_keys === 1 ? 'key' : 'keys'} available
+                        </p>}
                     {user
-                      ? <motion.button
-                          className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-sun px-3 py-2 text-xs font-extrabold text-ink transition hover:bg-yellow-200 disabled:cursor-wait disabled:opacity-60"
-                          disabled={addingOfferId !== null}
-                          onClick={() => addToCart(offer.id)}
-                          type="button"
-                          whileTap={{ scale: 0.96 }}
-                        >
-                          <ShoppingCart aria-hidden="true" size={15} />
-                          {addingOfferId === offer.id ? 'Adding...' : 'Add to cart'}
-                        </motion.button>
+                      ? offer.available_keys === 0
+                        ? null
+                        : <div className="mt-3 flex flex-wrap items-center gap-2 sm:justify-end">
+                            <label className="sr-only" htmlFor={`offer-quantity-${offer.id}`}>
+                              Quantity for {offer.seller.name}
+                            </label>
+                            <input
+                              className="h-9 w-16 rounded-lg border border-white/15 bg-void/60 px-2 text-center text-sm text-white outline-none focus:border-sun/60"
+                              id={`offer-quantity-${offer.id}`}
+                              max={Math.min(offer.available_keys, 99)}
+                              min={1}
+                              onChange={(event) => {
+                                const maxQuantity = Math.min(offer.available_keys, 99)
+                                const value = Number.parseInt(event.target.value, 10)
+                                const nextQuantity = Number.isNaN(value) ? 1 : Math.min(Math.max(value, 1), maxQuantity)
+                                setOfferQuantities((current) => ({ ...current, [offer.id]: nextQuantity }))
+                              }}
+                              type="number"
+                              value={Math.min(offerQuantities[offer.id] ?? 1, Math.min(offer.available_keys, 99))}
+                            />
+                            <motion.button
+                              className="inline-flex items-center justify-center gap-2 rounded-lg bg-sun px-3 py-2 text-xs font-extrabold text-ink transition hover:bg-yellow-200 disabled:cursor-wait disabled:opacity-60"
+                              disabled={addingOfferId !== null}
+                              onClick={() => addToCart(offer.id, Math.min(offerQuantities[offer.id] ?? 1, Math.min(offer.available_keys, 99)))}
+                              type="button"
+                              whileTap={{ scale: 0.96 }}
+                            >
+                              <ShoppingCart aria-hidden="true" size={15} />
+                              {addingOfferId === offer.id ? 'Adding...' : 'Add to cart'}
+                            </motion.button>
+                          </div>
                       : isAuthLoading
                         ? <span className="mt-3 block text-xs text-white/45">Checking account...</span>
-                        : <Link className="mt-3 inline-flex rounded-lg border border-white/15 px-3 py-2 text-xs font-bold text-white/75 transition hover:border-sun/60 hover:text-sun" to="/login">
+                        : offer.available_keys > 0 && <Link className="mt-3 inline-flex rounded-lg border border-white/15 px-3 py-2 text-xs font-bold text-white/75 transition hover:border-sun/60 hover:text-sun" to="/login">
                             Sign in to add
                           </Link>}
                   </div>

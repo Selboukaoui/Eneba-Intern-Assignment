@@ -24,6 +24,7 @@ class HomeController extends Controller
                             'offers' => fn (HasMany $offers) => $offers
                                 ->where('is_active', true)
                                 ->with('seller')
+                                ->withCount(['availableKeys as available_keys'])
                                 ->orderBy('price'),
                         ])
                         ->orderBy('home_block_products.sort_order');

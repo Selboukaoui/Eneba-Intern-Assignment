@@ -1,6 +1,6 @@
 import { ArrowRight, BadgePercent } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { HomeBlock } from '../../types'
+import type { HomeBlock } from '../types'
 
 interface PromoSettings {
   eyebrow?: string
@@ -13,7 +13,7 @@ export function PromoStrip({ block }: { block: HomeBlock }) {
   const settings = (block.settings ?? {}) as PromoSettings
   const content = (
     <>
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#D6AA18]/10">
+      {/* <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#D6AA18]/10">
         <BadgePercent className="text-[#D6AA18]" size={24} />
       </div>
 
@@ -32,7 +32,7 @@ export function PromoStrip({ block }: { block: HomeBlock }) {
           {settings.cta_label}
           <ArrowRight size={18} />
         </span>
-      )}
+      )} */}
     </>
   )
 
@@ -41,13 +41,13 @@ export function PromoStrip({ block }: { block: HomeBlock }) {
 
   return (
     <section className="border-y border-white/[0.08] bg-[#29105e]">
-      {settings.cta_url ? (
+      {/* {settings.cta_url ? (
         <Link className={className} to={settings.cta_url}>
           {content}
         </Link>
-      ) : (
-        <div className={className}>{content}</div>
-      )}
+      ) : ( */}
+        {/* <div className={className}>{content}</div> */}
+      {/* )} */}
     </section>
   )
 }

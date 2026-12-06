@@ -137,23 +137,17 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        $blocks = [
+          $blocks = [
             'hero-banner' => [
                 'type' => 'banner',
-                'title' => 'Big worlds. Smaller prices.',
-                'subtitle' => 'Discover your next favorite game, compare offers from different sellers and get more gaming for your money.',
+                'title' => 'Most sold this month',
+                'subtitle' => null,
                 'settings' => [
-                    'eyebrow' => 'Your gaming marketplace',
                     'image_url' => '/covers/gta.png',
                     'image_alt' => 'Grand Theft Auto VI key art',
-                    'cta_label' => 'Explore the store',
-                    'cta_url' => '/store',
-                    'secondary_label' => 'Browse deals',
-                    'secondary_url' => '/store?sort=price_asc',
                     'highlights' => [
                         ['icon' => 'shield', 'label' => 'Trusted sellers'],
                         ['icon' => 'trend', 'label' => 'Competitive prices'],
-                        ['icon' => 'percent', 'label' => 'Compare offers'],
                     ],
                 ],
                 'sort_order' => 0,
@@ -169,35 +163,39 @@ class DatabaseSeeder extends Seeder
                 ],
                 'sort_order' => 1,
             ],
-            'featured-games' => [
-                'type' => 'featured',
-                'title' => 'Featured games',
-                'subtitle' => 'Hand-picked adventures to jump into next.',
-                'settings' => ['limit' => 8],
+             'featured-games' => [
+                 'type' => 'featured',
+                 'title' => 'Featured games',
+                 'subtitle' => 'Hand-picked adventures to jump into next.',
+                 'settings' => ['limit' => 8],
                 'sort_order' => 1,
-            ],
-            'bestsellers' => [
-                'type' => 'bestsellers',
-                'title' => 'Bestsellers',
-                'subtitle' => 'Popular picks from the community.',
-                'settings' => ['limit' => 8, 'sort_by' => 'popularity_score'],
                 'sort_order' => 2,
-            ],
-            'deals' => [
-                'type' => 'deals',
-                'title' => 'Deals',
-                'subtitle' => 'Great games at lower prices.',
-                'settings' => ['limit' => 8, 'requires_discount' => true],
+             ],
+             'bestsellers' => [
+                 'type' => 'bestsellers',
+                 'title' => 'Bestsellers',
+                 'subtitle' => 'Popular picks from the community.',
+                 'settings' => ['limit' => 8, 'sort_by' => 'popularity_score'],
+                'sort_order' => 2,
                 'sort_order' => 3,
-            ],
-            'new-releases' => [
-                'type' => 'new_releases',
-                'title' => 'New releases',
-                'subtitle' => 'Fresh additions to the catalog.',
-                'settings' => ['limit' => 8, 'sort_by' => 'release_date'],
+             ],
+             'deals' => [
+                 'type' => 'deals',
+                 'title' => 'Deals',
+                 'subtitle' => 'Great games at lower prices.',
+                 'settings' => ['limit' => 8, 'requires_discount' => true],
+                'sort_order' => 3,
                 'sort_order' => 4,
-            ],
-        ];
+             ],
+             'new-releases' => [
+                 'type' => 'new_releases',
+                 'title' => 'New releases',
+                 'subtitle' => 'Fresh additions to the catalog.',
+                 'settings' => ['limit' => 8, 'sort_by' => 'release_date'],
+                'sort_order' => 4,
+                'sort_order' => 5,
+             ],
+         ];
 
         foreach ($blocks as $blockKey => $attributes) {
             $block = HomeBlock::updateOrCreate(

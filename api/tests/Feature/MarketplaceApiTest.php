@@ -119,6 +119,54 @@ test('users can add offers, fetch cart totals, and remove cart items', function 
         ->assertJsonPath('totals.currencies', []);
 });
 
+test('offer stock is exposed and cart quantities cannot exceed available keys', function () {
+    $this->seed();
+    $user = User::factory()->create();
+    $offer = Offer::query()->with('product')->firstOrFail();
+    $availableKeys = $offer->availableKeys()->count();
+
+    $this->assertGreaterThan(0, $availableKeys);
+
+    $this->getJson('/api/products/'.$offer->product->slug)
+        ->assertOk()
+        ->assertJsonFragment([
+            'id' => $offer->id,
+            'available_keys' => $availableKeys,
+        ]);
+
+    $this->actingAs($user, 'sanctum')
+        ->postJson('/api/cart/items', [
+            'offer_id' => $offer->id,
+            'quantity' => $availableKeys,
+        ])
+        ->assertOk()
+        ->assertJsonPath('data.0.available_quantity', $availableKeys)
+        ->assertJsonPath('data.0.is_available', true);
+
+    $this->postJson('/api/cart/items', ['offer_id' => $offer->id])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('quantity');
+});
+
+test('sold out offers cannot be added to cart and report zero available keys', function () {
+    $this->seed();
+    $user = User::factory()->create();
+    $offer = Offer::query()->with('product')->firstOrFail();
+    $offer->keys()->update(['status' => 'sold']);
+
+    $this->getJson('/api/products/'.$offer->product->slug)
+        ->assertOk()
+        ->assertJsonFragment([
+            'id' => $offer->id,
+            'available_keys' => 0,
+        ]);
+
+    $this->actingAs($user, 'sanctum')
+        ->postJson('/api/cart/items', ['offer_id' => $offer->id])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('quantity');
+});
+
 test('inactive offers cannot be added to a cart', function () {
     $this->seed();
     $user = User::factory()->create();

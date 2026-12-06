@@ -2,6 +2,7 @@ import { ArrowLeft, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { notifyCartUpdated } from '../lib/cartEvents'
 import { formatPrice } from '../lib/formatPrice'
 import { api, getErrorMessage } from '../lib/api'
 import type { CartResponse, Order } from '../types'
@@ -58,6 +59,7 @@ export function CheckoutPage() {
       const { data } = await api.post<CheckoutResponse>('/checkout', {}, {
         headers: { 'Idempotency-Key': getIdempotencyKey() },
       })
+      notifyCartUpdated()
       sessionStorage.removeItem(checkoutKeyStorage)
       navigate('/orders', { state: { completedOrderId: data.data.id } })
     } catch (error: unknown) {
@@ -75,7 +77,7 @@ export function CheckoutPage() {
     return (
       <section className="mx-auto max-w-3xl px-4 py-24 text-center">
         <h1 className="text-3xl font-black text-white">Sign in to checkout</h1>
-        <p className="mt-3 text-white/60">Your cart is linked to your PlayDeck account.</p>
+        <p className="mt-3 text-white/60">Your cart is linked to your kaunoGames account.</p>
         <Link className="mt-6 inline-flex rounded-xl bg-sun px-5 py-3 font-extrabold text-ink transition hover:bg-yellow-200" to="/login">
           Sign in
         </Link>

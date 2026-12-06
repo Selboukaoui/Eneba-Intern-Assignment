@@ -75,7 +75,7 @@ export function OrdersPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-violet-200/65">Your PlayDeck purchases</p>
+      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-violet-200/65">Your kaunoGames purchases</p>
       <h1 className="mt-2 text-3xl font-black text-white sm:text-4xl">Order history</h1>
       {completedOrderId && (
         <p className="mt-5 inline-flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-emerald-300/10 px-4 py-3 text-sm font-semibold text-emerald-100" role="status">

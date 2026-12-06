@@ -19,6 +19,7 @@ export interface Offer {
   original_price: number | null
   currency: string
   is_deal: boolean
+  available_keys: number
   seller: Seller
 }
 
@@ -26,11 +27,13 @@ export interface CartItem {
   id: number
   offer_id: number
   quantity: number
+  available_quantity: number
   unit_price: string
   line_total: string | null
   is_available: boolean
   currency: string
   offer: {
+    is_active: boolean
     platform: string
     region: string
     seller: Pick<Seller, 'name' | 'rating'>

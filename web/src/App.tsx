@@ -1,6 +1,7 @@
 import { MotionConfig } from 'motion/react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
+import { SiteGlowCursor } from './components/SiteGlowCursor'
 import './App.css'
 import { SiteLayout } from './components/SiteLayout'
 import { AuthPage } from './pages/AuthPage'
@@ -26,6 +27,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <AuthProvider>
+          <SiteGlowCursor />
           <Routes>
             <Route element={<SiteLayout />}>
               <Route element={<HomePage />} path="/" />

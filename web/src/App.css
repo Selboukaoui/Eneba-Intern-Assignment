@@ -253,8 +253,45 @@
   line-height: 1.15;
 }
 
+.home-hero-banner {
+  padding-top: 1.2rem;
+  padding-bottom: 0.8rem;
+}
+
+.home-hero-banner__media,
+.home-hero-skeleton {
+  aspect-ratio: 24 / 9;
+}
+
+.home-hero-banner__details {
+  margin-top: 0.6rem;
+  padding: 0.8rem;
+}
+
+.home-product-section {
+  background-color: #2b0f6b;
+  transition: background-color 200ms ease;
+}
+
+.home-product-section__inner {
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
+}
+
+.home-product-section--first {
+  background-color: #2b0f6b;
+}
+
+.home-product-section--second {
+  background-color: #241055;
+}
+
 .product-shelf {
-  margin-bottom: 3.25rem;
+  margin-bottom: 0;
+}
+
+.home-page .product-shelf > div:first-child {
+  margin-bottom: 1rem;
 }
 
 .product-carousel {
@@ -262,7 +299,7 @@
   gap: 1rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding: 0.25rem 0.1rem 1.2rem;
+  padding: 0.2rem 0.1rem 0.95rem;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -309,6 +346,20 @@
   transform: translateY(-4px);
   border-color: rgb(187 145 255 / 36%);
   box-shadow: 0 12px 26px rgb(7 2 24 / 24%), 0 0 22px rgb(101 53 177 / 18%);
+}
+
+.home-page .game-cover {
+  min-height: 0;
+  aspect-ratio: 1.1;
+}
+
+.home-page .product-card > div:last-child {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.home-page .product-card > div:last-child > div {
+  margin-top: 0.6rem;
 }
 
 .game-cover {
@@ -555,6 +606,10 @@
 }
 
 @media (min-width: 640px) {
+  .home-hero-banner__details {
+    margin-top: 0;
+  }
+
   .product-carousel__item {
     width: 15rem;
     flex-basis: 15rem;

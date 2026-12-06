@@ -8,7 +8,7 @@ export function ProductCard({ product }: { product: Product }) {
   const cheapest = product.cheapest_offer ?? product.offers?.[0]
 
   return (
-    <article className="product-card group overflow-hidden rounded-2xl border border-white/10 bg-surface">
+    <article className="product-card group overflow-hidden rounde border border-white/10 bg-surface">
       <Link
         aria-label={`View ${product.name}`}
         className="game-cover group relative block overflow-hidden"

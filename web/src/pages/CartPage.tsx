@@ -2,6 +2,7 @@ import { ArrowRight, Gamepad2, ShoppingCart, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { notifyCartUpdated } from '../lib/cartEvents'
 import { formatPrice } from '../lib/formatPrice'
 import { api, getErrorMessage } from '../lib/api'
 import type { CartResponse } from '../types'
@@ -40,6 +41,7 @@ export function CartPage() {
     try {
       const { data } = await api.delete<CartResponse>(`/cart/items/${itemId}`)
       setCart(data)
+      notifyCartUpdated()
     } catch (error: unknown) {
       setRemoveError(getErrorMessage(error))
     } finally {
@@ -108,7 +110,15 @@ export function CartPage() {
                     <Link className="font-extrabold text-white hover:text-sun" to={`/product/${item.product.slug}`}>{item.product.name}</Link>
                     <p className="mt-1 text-sm text-white/55">{item.offer.seller.name} · {item.offer.platform} · {item.offer.region}</p>
                     <p className="mt-1 text-xs text-white/45">Quantity: {item.quantity} · {formatPrice(item.unit_price, item.currency)} each</p>
-                    {!item.is_available && <p className="mt-2 text-sm font-semibold text-rose-200">This offer is no longer available.</p>}
+                    {!item.is_available && (
+                      <p className="mt-2 text-sm font-semibold text-rose-200">
+                        {!item.offer.is_active
+                          ? 'This offer is no longer available.'
+                          : item.available_quantity === 0
+                            ? 'Sold out — no keys are currently available.'
+                            : `Only ${item.available_quantity} ${item.available_quantity === 1 ? 'key is' : 'keys are'} available, but your cart has ${item.quantity}.`}
+                      </p>
+                    )}
                   </div>
                   <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
                     <p className="font-black text-sun">{item.line_total ? formatPrice(item.line_total, item.currency) : 'Unavailable'}</p>

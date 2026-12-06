@@ -17,6 +17,7 @@ class OfferResource extends JsonResource
             'original_price' => $this->original_price === null ? null : (float) $this->original_price,
             'currency' => $this->currency,
             'is_deal' => $this->original_price !== null && (float) $this->original_price > (float) $this->price,
+            'available_keys' => (int) $this->available_keys,
             'seller' => $this->whenLoaded('seller', fn () => [
                 'id' => $this->seller->id,
                 'name' => $this->seller->name,

@@ -35,7 +35,10 @@ class CatalogController extends Controller
             ->with([
                 'offers' => function (HasMany $query) use ($offerFilters): void {
                     $offerFilters($query);
-                    $query->with('seller')->orderBy('price');
+                    $query
+                        ->with('seller')
+                        ->withCount(['availableKeys as available_keys'])
+                        ->orderBy('price');
                 },
             ]);
 
@@ -74,6 +77,7 @@ class CatalogController extends Controller
                 'offers' => fn (HasMany $query) => $query
                     ->where('is_active', true)
                     ->with('seller')
+                    ->withCount(['availableKeys as available_keys'])
                     ->orderBy('price'),
             ])
             ->firstOrFail();
@@ -93,6 +97,7 @@ class CatalogController extends Controller
                 'offers' => fn (HasMany $query) => $query
                     ->where('is_active', true)
                     ->with('seller')
+                    ->withCount(['availableKeys as available_keys'])
                     ->orderBy('price'),
             ]);
 

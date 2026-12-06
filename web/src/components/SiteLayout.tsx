@@ -5,7 +5,8 @@ import { ArrowRight, Gamepad2, LogOut, Search, ShoppingCart, UserRound } from 'l
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { getErrorMessage, api } from '../lib/api'
-import type { ApiCollection, Product } from '../types'
+import { cartUpdatedEvent } from '../lib/cartEvents'
+import type { ApiCollection, CartResponse, Product } from '../types'
 
 function SearchBox() {
   const navigate = useNavigate()
@@ -150,11 +151,37 @@ export function SiteLayout() {
   const { scrollY } = useScroll()
   const [isScrolled, setIsScrolled] = useState(false)
   const [logoutError, setLogoutError] = useState('')
+  const [cartState, setCartState] = useState<{ userId: number; hasItems: boolean; error: string } | null>(null)
+  const hasCartItems = Boolean(user && cartState?.userId === user.id && cartState.hasItems)
+  const cartError = user && cartState?.userId === user.id ? cartState.error : ''
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const next = latest > 12
     setIsScrolled((current) => current === next ? current : next)
   })
+
+  useEffect(() => {
+    if (!user) return
+
+    let active = true
+    const refreshCart = () => {
+      api.get<CartResponse>('/cart')
+        .then(({ data }) => {
+          if (active) setCartState({ userId: user.id, hasItems: data.data.length > 0, error: '' })
+        })
+        .catch((error: unknown) => {
+          if (active) setCartState({ userId: user.id, hasItems: false, error: getErrorMessage(error) })
+        })
+    }
+
+    refreshCart()
+    window.addEventListener(cartUpdatedEvent, refreshCart)
+
+    return () => {
+      active = false
+      window.removeEventListener(cartUpdatedEvent, refreshCart)
+    }
+  }, [user])
 
   async function handleLogout() {
     setLogoutError('')
@@ -168,7 +195,7 @@ export function SiteLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-void text-white">
+    <div className="flex min-h-screen flex-col bg-void text-white">
 
       <motion.header
         animate={{ boxShadow: isScrolled ? '0 12px 28px rgba(8, 2, 24, 0.3)' : '0 0 0 rgba(8, 2, 24, 0)' }}
@@ -180,7 +207,7 @@ export function SiteLayout() {
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-sun text-ink">
               <Gamepad2 aria-hidden="true" size={21} />
             </span>
-            PLAY<span className="text-sun">DECK</span>
+            <span aria-label="kaunoGames"><span>kauno</span><span className="text-sun">Games</span></span>
           </Link>
 
           <nav className="hidden items-center gap-5 text-sm font-semibold text-white/65 lg:flex">
@@ -194,8 +221,11 @@ export function SiteLayout() {
 
           <div className="ml-auto flex items-center gap-3">
             <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }}>
-              <Link aria-label="View cart" className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm font-bold text-white/75 transition hover:border-sun/60 hover:text-sun" to="/cart">
-              <ShoppingCart aria-hidden="true" size={17} />
+              <Link aria-label={hasCartItems ? 'View cart, items in cart' : 'View cart'} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm font-bold text-white/75 transition hover:border-sun/60 hover:text-sun" to="/cart">
+              <span className="relative inline-flex">
+                <ShoppingCart aria-hidden="true" size={17} />
+                {hasCartItems && <span aria-hidden="true" className="absolute -right-1.5 -top-1 h-2.5 w-2.5 rounded-full border-2 border-header bg-red-500" />}
+              </span>
               <span className="hidden sm:inline">Cart</span>
               </Link>
             </motion.div>
@@ -215,12 +245,13 @@ export function SiteLayout() {
                   </Link>}
           </div>
         </div>
-        {(authError || logoutError) && <p className="mx-auto max-w-7xl px-4 pb-3 text-sm text-rose-200 sm:px-6 lg:px-8">{authError || logoutError}</p>}
+        {(authError || logoutError || cartError) && <p className="mx-auto max-w-7xl px-4 pb-3 text-sm text-rose-200 sm:px-6 lg:px-8">{authError || logoutError || cartError}</p>}
       </motion.header>
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           animate={{ opacity: 1, y: 0 }}
+          className="flex-1"
           exit={{ opacity: 0, y: -4 }}
           initial={{ opacity: 0, y: 7 }}
           key={location.pathname}
@@ -232,7 +263,9 @@ export function SiteLayout() {
 
       <footer className="mt-20 border-t border-white/10 bg-header">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <Link className="font-black tracking-wider text-white" to="/">PLAY<span className="text-sun">DECK</span></Link>
+          <Link aria-label="kaunoGames" className="font-black tracking-wider text-white" to="/">
+            <span>kauno</span><span className="text-sun">Games</span>
+          </Link>
           <p>Find your next favorite game at a price you'll love.</p>
           <Link className="transition hover:text-sun" to="/store">Browse the store</Link>
         </div>
